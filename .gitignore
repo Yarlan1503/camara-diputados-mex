@@ -1,0 +1,28 @@
+# Entornos / caches
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+
+# Datos, reportes y outputs sensibles o generados
+data/
+reports/
+outputs/
+logs/
+*.log
+*.pid
+
+# SQLite / WAL
+*.db
+*.sqlite
+*.sqlite3
+*.db-wal
+*.db-shm
+*.sqlite-wal
+*.sqlite-shm
+
+# Entorno local
+.env
+.env.*
+!.env.example

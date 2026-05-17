@@ -1,0 +1,35 @@
+[project]
+name = "diputados-scrapy"
+version = "0.1.0"
+description = "Scrapy spiders for Mexican Chamber of Deputies voting data"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "scrapy",
+    "scrapy-impersonate>=1.6.3",
+    "beautifulsoup4",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[tool.pytest.ini_options]
+addopts = "-m 'not live'"
+markers = [
+    "live: tests that require network access, SITL availability, or manual crawl execution",
+]
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py313"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["diputados_scrapy"]
